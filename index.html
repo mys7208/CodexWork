@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f3ec" />
+    <title>Daily List | ToDo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">DAILY LIST</p>
+          <h1>今日を、整える。</h1>
+          <p class="date" id="current-date"></p>
+        </div>
+        <div class="progress-ring" id="progress-ring" aria-label="達成率 0%">
+          <span id="progress-value">0%</span>
+        </div>
+      </header>
+
+      <section class="todo-card" aria-labelledby="todo-heading">
+        <h2 id="todo-heading" class="visually-hidden">ToDoリスト</h2>
+        <form class="add-form" id="todo-form">
+          <label class="visually-hidden" for="todo-input">新しいタスク</label>
+          <input
+            id="todo-input"
+            type="text"
+            maxlength="100"
+            placeholder="新しいタスクを入力..."
+            autocomplete="off"
+            required
+          />
+          <button class="add-button" type="submit" aria-label="タスクを追加">
+            <span aria-hidden="true">＋</span>
+            追加する
+          </button>
+        </form>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="タスクの絞り込み">
+            <button class="filter active" type="button" data-filter="all">すべて</button>
+            <button class="filter" type="button" data-filter="active">未完了</button>
+            <button class="filter" type="button" data-filter="completed">完了</button>
+          </div>
+          <p class="task-count" id="task-count">残り 0 件</p>
+        </div>
+
+        <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">✓</div>
+          <p id="empty-title">タスクはまだありません</p>
+          <span id="empty-copy">上のフォームから、今日やることを追加しましょう。</span>
+        </div>
+
+        <footer class="list-footer">
+          <p><span class="sparkle" aria-hidden="true">✦</span> 小さな一歩を、ひとつずつ。</p>
+          <button class="clear-button" id="clear-completed" type="button">完了済みを削除</button>
+        </footer>
+      </section>
+    </main>
+
+    <template id="todo-template">
+      <li class="todo-item">
+        <label class="check-label">
+          <input class="todo-check" type="checkbox" />
+          <span class="custom-check" aria-hidden="true"></span>
+          <span class="todo-text"></span>
+        </label>
+        <button class="delete-button" type="button" aria-label="タスクを削除">×</button>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
